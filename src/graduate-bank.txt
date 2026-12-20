@@ -1,0 +1,104 @@
+foundations
+Calculation § A qubit has Bloch vector (0.3,0,0.4). Find its spectrum and purity.
+Norm squared § 1/4;0.25 § The sum of the squares gives 0.09+0.16.
+Larger eigenvalue § 3/4;0.75 § Norm is 1/2, so (1+1/2)/2.
+Purity § 5/8;0.625 § Sum the squared eigenvalues 9/16+1/16.
+Derivation § Derive the Born probability for measuring unit direction n on Bloch state r.
+Enter the Pauli trace for matching axes: Tr(σ_z σ_z). § 2 § Each Pauli squares to identity of dimension 2.
+Enter the trace of a single Pauli matrix. § 0 § Pauli matrices are traceless.
+For r=(0,0,0.6) and n=z, enter the probability of +. § 4/5;0.8 § Expanding the projectors gives (1+r·n)/2.
+Proof § Prove positivity of a Bloch density matrix iff its vector length is at most one. Give the spectral milestones.
+For length R, enter the eigenvalues of r·σ in descending order (comma-separated). § R,-R § Squaring gives R²I and the trace is zero.
+Enter the smaller eigenvalue of ρ in terms of R. § (1-R)/2;\frac{1-R}{2} § Adding identity and dividing by two maps eigenvalues affinely.
+Enter the maximum allowed R from nonnegativity. § 1 § The smaller eigenvalue must be nonnegative and R is a norm.
+operators
+Calculation § Let A=2I+3Z. Find its spectral projectors and expectation on a state with r_z=0.4.
+Larger eigenvalue § 5 § Z=+1 gives 2+3.
+Smaller eigenvalue § -1 § Z=−1 gives 2−3.
+Expectation § 16/5;3.2 § 2+3(0.4)=3.2.
+Derivation § Derive [X+2Z,X−2Z] from the Pauli commutation relations.
+Enter the coefficient of iY in [Z,X]. § 2 § Cyclic Pauli commutators are 2i times the remaining Pauli.
+Enter the coefficient of iY in [X,Z]. § -2 § Reversing the commutator changes the sign.
+Enter the coefficient of iY in the full commutator. § 8 § −2[X,Z]+2[Z,X]=8iY.
+Proof § Show P=(I+N)/2 is an orthogonal projector for N Hermitian and N²=I.
+Enter N squared. § I;1 § The hypothesis gives the identity.
+Expand (I+N)² and enter the coefficient of N. § 2 § Expanding yields I+2N+N².
+Enter the scalar c satisfying P²=cP. § 1 § Divide 2I+2N by four to recover P. Hermiticity follows from N†=N.
+measurement
+Calculation § E+=(I+0.5Z)/2 is applied to ρ=(I+0.6Z)/2. Find outcome probabilities.
+Larger eigenvalue of E+ § 3/4;0.75 § The +Z eigenvalue is (1+0.5)/2.
+Probability of + § 13/20;0.65 § (1+0.5·0.6)/2.
+Probability of − § 7/20;0.35 § The two effects sum to identity.
+Derivation § For input (√3|0⟩+|1⟩)/2, derive the unconditioned Z-measurement state.
+Probability of zero § 3/4;0.75 § Square the zero amplitude.
+Probability of one § 1/4;0.25 § Square the one amplitude.
+Output coherence ρ01 § 0 § Each term P_aρP_a removes off-diagonal entries.
+Proof § Prove the square-root dilation V=Σ_a√E_a⊗|a⟩ is isometric for a POVM.
+Enter the inner product of distinct ancilla labels. § 0 § Their orthogonality eliminates cross terms.
+Enter the adjoint product of √E_a using symbol E_a. § E_a;E_{a};Ea § Positivity implies its Hermitian square root squares to the effect.
+Enter the sum of all E_a. § I;1 § POVM completeness gives identity, hence V†V=I.
+dynamics
+Calculation § H=ℏΩX/2 for initial zero. Evaluate probabilities at Ωt=π/2.
+Rotation angle θ=Ωt/2 in radians § pi/4;\pi/4;\frac{\pi}{4} § Divide the specified angle by two.
+Probability of one § 1/2;0.5 § sin²(π/4).
+Probability of zero § 1/2;0.5 § cos²(π/4).
+Derivation § Expand exp(−iθX) and separate even and odd powers.
+X² § I;1 § X is an involution.
+Enter the scalar multiplying I using theta. § cos(theta);\cos\theta;\cos(\theta) § Even powers reproduce cosine.
+Enter the scalar multiplying X (including i). § -i sin(theta);-i\sin\theta;-i\sin(\theta) § Odd powers reproduce −i sin θ.
+Proof § Show a propagator U(t)=exp(−iHt/ℏ) is unitary for Hermitian constant H.
+Enter the adjoint of H, using H. § H § Hermiticity gives H†=H.
+Enter the commutator [H,−H]. § 0 § H and its negative commute.
+Enter U†U. § I;1 § The commuting exponentials cancel to exp(0)=I.
+spin
+Calculation § For two spin-1/2 particles take ℏ=1. Calculate the exchange eigenvalues.
+Individual spin squared § 3/4;0.75 § s(s+1)=3/4.
+Singlet exchange § -3/4;-0.75 § (0−3/4−3/4)/2.
+Triplet exchange § 1/4;0.25 § (2−3/4−3/4)/2.
+Derivation § Derive dimensions for tensoring spin 1 and spin 1/2.
+Product dimension § 6 § (2·1+1)(2·1/2+1).
+Maximum j § 3/2;1.5 § The highest weights add.
+Minimum j § 1/2;0.5 § The difference determines the smallest sector; 4+2 exhausts dimension.
+Proof § Verify that J² commutes with J_z using the angular momentum algebra.
+Enter [J_z²,J_z]. § 0 § An operator commutes with its powers.
+Enter the coefficient of iℏ in [J_x,J_z] in units of J_y. § -1 § Cyclic commutator [J_z,J_x]=iℏJ_y.
+Enter [J²,J_z] after the two cross anticommutator terms cancel. § 0 § [J_x²,J_z]=−iℏ{J_x,J_y} and [J_y²,J_z]=+iℏ{J_y,J_x}.
+entanglement
+Calculation § Consider √0.9|00⟩+√0.1|11⟩. Compute marginal and PPT quantities.
+Larger marginal eigenvalue § 9/10;0.9 § Square the Schmidt coefficient.
+Marginal purity § 41/50;0.82 § 0.9²+0.1².
+Lowest partial-transpose eigenvalue § -3/10;-0.3 § −√(0.9·0.1).
+Derivation § For √p|00⟩+√(1−p)|11⟩ with p=0.8 compute the partial transpose spectrum.
+The cross term amplitude √p(1−p) § 2/5;0.4 § Square root of 0.16.
+Positive eigenvalue of the middle block § 2/5;0.4 § The symmetric combination has positive eigenvalue.
+Negative eigenvalue of the middle block § -2/5;-0.4 § The antisymmetric combination has negative eigenvalue.
+Proof § Demonstrate that a separable state has a positive partial transpose.
+For a positive single-system density operator, minimum eigenvalue after ordinary transpose is constrained to be at least what? § 0 § A matrix and transpose share their spectrum.
+If two positive factors have eigenvalues 0.2 and 0.3, enter the corresponding product eigenvalue. § 3/50;0.06 § Tensor product eigenvalues multiply and are nonnegative.
+Enter the lower bound on expectation of a convex combination of such positive products. § 0 § Nonnegative weights preserve positivity. Thus the partial transpose is positive.
+open
+Calculation § Apply amplitude damping γ=0.36 to initial |+⟩.
+Excited population after channel § 8/25;0.32 § Multiply 1/2 by 0.64.
+Ground population after channel § 17/25;0.68 § Trace one or transfer 0.18.
+Real output coherence § 2/5;0.4 § Multiply 1/2 by √0.64=0.8.
+Derivation § Derive Kraus completeness for amplitude damping γ=0.36.
+Excited diagonal entry of K0†K0 § 16/25;0.64 § Square the no-jump excited amplitude.
+Excited diagonal entry of K1†K1 § 9/25;0.36 § The jump effect is γ|1⟩⟨1|.
+Sum of Kraus adjoint products § I;1 § Diagonal entries sum to one.
+Proof § Verify trace preservation for a Kraus map via cyclicity.
+In Tr(KρK†), enter the product beside ρ after cycling K to the end. Use K^\dagger K. § K^\dagger K;K^{\dagger}K;K†K § Cyclic trace gives Tr(ρK†K).
+Enter Σ_k K_k†K_k. § I;1 § Completeness gives identity.
+For normalized input enter Tr(output). § 1 § The trace becomes Tr(ρI)=1.
+information
+Calculation § An unknown qubit with r_z=0.6 is teleported with four equally probable Pauli branches and no correction.
+Probability of each Bell outcome § 1/4;0.25 § All branches are equiprobable.
+Z expectation after averaging § 0 § Two branches flip Z and two retain it.
+Output purity § 1/2;0.5 § Averaging yields I/2.
+Derivation § Derive the teleportation channel using Pauli twirling on ρ=(I+r_z Z)/2.
+Pauli X conjugation multiplies Z by what sign? § -1 § X anticommutes with Z.
+Pauli Z conjugation multiplies Z by what sign? § 1 § Z commutes with itself.
+Sum of the signs for I,X,Y,Z § 0 § The signs +,−,−,+ cancel the Bloch component.
+Proof § Show ideal teleportation preserves joint correlations with an arbitrary reference R.
+Probability multiplier of each unnormalized branch § 1/4;0.25 § The Bell outcome is uniformly distributed, including for entangled input.
+Enter P†P for any Pauli correction. § I;1 § Pauli operators are unitary.
+After inverse correction and summing all four branches, enter the scalar multiplying the original joint state. § 1 § Each corrected branch is ρ_AR/4, so their sum is ρ_AR.

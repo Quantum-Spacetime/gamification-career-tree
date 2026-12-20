@@ -1,0 +1,40 @@
+foundations
+Calculation § A qubit has Bloch vector (0.48,0,0.64). Compute the norm squared, larger eigenvalue and purity.
+Norm squared § 16/25;0.64 § 0.48²+0.64²=0.64.
+Larger eigenvalue § 9/10;0.9 § The length is 0.8, giving (1+0.8)/2.
+Purity § 41/50;0.82 § The eigenvalues are 0.9 and 0.1.
+operators
+Calculation § Let A=I+4Z. Find its spectrum and expectation for a state with r_z=−0.5.
+Larger eigenvalue § 5 § 1+4.
+Smaller eigenvalue § -3 § 1−4.
+Expectation § -1 § 1+4(−0.5)=−1.
+measurement
+Calculation § E+=(I+0.8Z)/2 is applied to ρ=(I−0.5Z)/2. Find eigenvalue and probabilities.
+Larger eigenvalue of E+ § 9/10;0.9 § (1+0.8)/2.
+Probability of + § 3/10;0.3 § (1+0.8·(−0.5))/2.
+Probability of − § 7/10;0.7 § 1−p(+).
+dynamics
+Calculation § H=ℏΩX/2 on initial zero. At Ωt=π find the rotation angle and probabilities.
+Rotation angle in radians § pi/2;\pi/2;\frac{\pi}{2} § θ=Ωt/2.
+Probability of one § 1 § sin²(π/2)=1.
+Probability of zero § 0 § cos²(π/2)=0.
+spin
+Calculation § Take ℏ=1, with spin 1 coupled to spin 1/2. Calculate exchange eigenvalues.
+Spin-1 Casimir § 2 § j(j+1)=1·2.
+Exchange for total j=1/2 § -1 § (3/4−2−3/4)/2=−1.
+Exchange for total j=3/2 § 1/2;0.5 § (15/4−2−3/4)/2=1/2.
+entanglement
+Calculation § Consider √0.6|00⟩+√0.4|11⟩. Compute marginal and PPT quantities.
+Larger marginal eigenvalue § 3/5;0.6 § Square the Schmidt coefficient.
+Marginal purity § 13/25;0.52 § 0.6²+0.4².
+Squared magnitude of lowest partial-transpose eigenvalue § 6/25;0.24 § The negative eigenvalue is −√(0.6·0.4).
+open
+Calculation § Apply amplitude damping γ=0.75 to the positive superposition.
+Excited population after channel § 1/8;0.125 § 0.25·0.5.
+Ground population after channel § 7/8;0.875 § 1−0.125.
+Real output coherence § 1/4;0.25 § √0.25·0.5.
+information
+Calculation § A Bell-diagonal resource has identity branch weight 0.7 and three equal nonidentity weights. Find the branch probabilities and average fidelity.
+Each nonidentity branch probability § 1/10;0.1 § The residual probability 0.3 is shared by three errors.
+Entanglement fidelity § 7/10;0.7 § The identity branch determines entanglement fidelity.
+Average fidelity § 4/5;0.8 § (2·0.7+1)/3.

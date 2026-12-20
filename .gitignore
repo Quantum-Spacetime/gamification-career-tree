@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.DS_Store
+
+.sites-runtime/
+.env
+.env.local
+
+.env.*
+!.env.example
+.openai/
+*.pem
+*.key
