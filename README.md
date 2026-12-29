@@ -1,12 +1,12 @@
 # ASTRA · Quantum Physics
 
-**[開啟 ASTRA 互動星圖](https://astra-quantum-atlas.quantumspacetime.chatgpt.site/)** · 私人網站，請使用有存取權的 ChatGPT 帳號登入。
+**[開啟 ASTRA 互動星圖](https://quantum-spacetime.github.io/gamification-career-tree/)** · GitHub Pages 公開版，免登入
 
 從 Quantum Foundations 出發，沿著星座連線探索八項量子物理技能。點選星點即可查看先修條件，並從六個難度中選擇教材、練習或考試。
 
-[![ASTRA 量子物理星圖，左側顯示八個技能與先修連線，右側是 Quantum Foundations 的六階學習選單](docs/astra-quantum-physics.jpg)](https://astra-quantum-atlas.quantumspacetime.chatgpt.site/)
+[![ASTRA 量子物理星圖，左側顯示八個技能與先修連線，右側是 Quantum Foundations 的六階學習選單](docs/astra-quantum-physics.jpg)](https://quantum-spacetime.github.io/gamification-career-tree/)
 
-圖中進度為示例。學習紀錄保存在目前瀏覽器，線上版與本機版各自保存。
+公開版使用瀏覽器內的 Guided Assessment 批改研究所考試，不會把作答傳給 AI。圖中進度為示例。學習紀錄依瀏覽器和網站分開保存，若要繼續原有進度，請用原瀏覽器登入 [ChatGPT 私人版](https://astra-quantum-atlas.quantumspacetime.chatgpt.site/)。
 
 ## 啟動
 
@@ -18,6 +18,10 @@ npm run dev
 ```
 
 開啟終端機顯示的網址（預設 http://127.0.0.1:4183）。以 `npm run build` 進行型別檢查及產生 `dist/`，再以 `npm run preview` 預覽建置結果。
+
+### GitHub Pages
+
+執行 `npm run build:pages` 產生靜態版。GitHub Pages 從 `gh-pages` 分支根目錄發布，更新時只將 `dist/pages/` 內的檔案（含 `.nojekyll`）提交至該分支。`main` 保留原始碼，更新 `main` 不會自動發布。
 
 ## 操作
 
@@ -32,7 +36,7 @@ npm run dev
 - 星點可透過鍵盤 Tab 和 Enter 選取。系統開啟減少動態效果時，取消持續視差、鏡頭緩動與解鎖動態。
 - 3D 地圖需支援 WebGL，否則切換成可操作的技能列表。
 
-## AI Examiner 設定
+## AI Examiner 設定（僅適用於有伺服器的版本）
 
 私人網站的伺服器環境變數需要設定秘密值 `OPENAI_API_KEY`，選擇性設定 `ASTRA_EXAMINER_MODEL`（預設 gpt-6.2-sol）。請使用網站的秘密變數設定方式，勿提交憑證到程式碼或瀏覽器。設定後重新部署。模型請求只包含指定考卷和使用者提交的解答，採用 OpenAI Responses API 與結構化輸出，且設定 store=false。此服務由 ASTRA 的私人網站存取控制保護。
 

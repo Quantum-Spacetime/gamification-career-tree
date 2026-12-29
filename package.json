@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "npm run build && npm run preview",
     "build": "tsc && node scripts/build-worker.mjs",
+    "build:pages": "tsc && vite build --mode pages --base ./ --outDir dist/pages && touch dist/pages/.nojekyll",
     "preview": "node scripts/preview-worker.mjs",
     "dev:client": "vite",
     "test:examiner": "node scripts/test-examiner.mjs",

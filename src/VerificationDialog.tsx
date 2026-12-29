@@ -9,6 +9,7 @@ import type { Evidence, ExamLevel, Level } from './verification';
 import type { Skill } from './skills';
 
 type Tab='learn'|'practice'|'bank'|'exam';
+const pages = import.meta.env.MODE === 'pages';
 const tabs:readonly Tab[]=['learn','practice','bank','exam'];
 const rubric=['Correct mathematical setup','Valid derivation and calculations','Logical conclusion and assumptions','Physical interpretation and limitations'];
 export function VerificationDialog({skill,mode,willUnlock,blocked,onClose,onPass,onEvidence,onReview}:{
@@ -22,7 +23,7 @@ export function VerificationDialog({skill,mode,willUnlock,blocked,onClose,onPass
   const [aiResult,setAiResult]=useState<ExaminerResult|null>(null);
   const [aiBusy,setAiBusy]=useState(false);
   const [aiError,setAiError]=useState('');
-  const [guided,setGuided]=useState(false);
+  const [guided,setGuided]=useState(pages);
   const [guidedAnswers,setGuidedAnswers]=useState<Record<string,string>>({});
   const [guidedGraded,setGuidedGraded]=useState(false);
   const [aiStatus,setAiStatus]=useState<'checking'|'available'|'unavailable'>('checking');
@@ -55,7 +56,7 @@ export function VerificationDialog({skill,mode,willUnlock,blocked,onClose,onPass
     return ()=>{requestRef.current?.abort();element?.close();};
   },[]);
   useEffect(()=>{
-    if(exam!=='graduate') return;
+    if(pages || exam!=='graduate') return;
     const controller=new AbortController();
     fetch('/api/examiner/status',{signal:controller.signal,cache:'no-store'})
       .then(async response=>{
@@ -71,7 +72,7 @@ export function VerificationDialog({skill,mode,willUnlock,blocked,onClose,onPass
     setAnswers({});setWork({});setGraded(false);setGuidedAnswers({});setGuidedGraded(false);setAiResult(null);setAiError('');setAttempt(attempt+1);
   };
   async function submitExaminer(){
-    if(aiBusy || !complete || blocked || aiResult) return;
+    if(pages || aiBusy || !complete || blocked || aiResult) return;
     setAiBusy(true);setAiError('');
     const controller=new AbortController();
     requestRef.current=controller;
@@ -142,14 +143,15 @@ export function VerificationDialog({skill,mode,willUnlock,blocked,onClose,onPass
         <button className="unlock available" onClick={()=>setTab('exam')}>Start {advanced?'challenge':'assessment'}</button>
       </section>}
       {tab==='exam'&&exam&&<section className="course-content">
-        <p className="verification-intro">{exam==='graduate'?'Formal unlock: 80/100 overall and at least 60% in each category. AI Examiner reads your complete mathematical argument and grades mathematical accuracy (50%), logical completeness (30%) and physical interpretation (20%).':exam==='undergraduate'?'Research speed run: at least 70% to pass. Four questions, 25 points each.':'Rookie examination: both questions correct.'}</p>
+        <p className="verification-intro">{exam==='graduate'?'Formal unlock: 80/100 overall and at least 60% in each category.':exam==='undergraduate'?'Research speed run: at least 70% to pass. Four questions, 25 points each.':'Rookie examination: both questions correct.'}</p>
         {blocked&&exam==='graduate'&&<p className="course-alert">Complete the formal prerequisites before you can submit this examination. The learning material and problem bank are open.</p>}
-        {exam==='graduate'&&concept?<><div className="examiner-banner">
+        {exam==='graduate'&&concept?<>{!pages&&<div className="examiner-banner">
           <strong>AI Examiner</strong><span>{aiStatus==='checking'?'Checking connection…':aiStatus==='available'?'Ready to grade':'Model connection required'}</span>
+          <p>Mathematical accuracy 50% · Logical completeness 30% · Physical interpretation 20%</p>
           <p>Write each full solution with assumptions, equations, intermediate steps, conclusion and physical interpretation. LaTeX and plain text are accepted. The submitted work is sent to the configured OpenAI model for grading.</p>
           {aiStatus==='unavailable'&&<><p className="course-alert">AI grading needs the configured model API key. The previous guided assessment is available during setup.</p><button className="unlock unlocked" disabled={aiBusy||graded} onClick={()=>{setGuided(!guided);setGuidedGraded(false);}}>{guided?'Return to AI Examiner':'Use guided assessment'}</button></>}
-        </div><h3>Concept · 10 points</h3>{choice(concept,0)}
-          {guided ? <><p className="verification-intro">Guided assessment · 10 points per written checkpoint, using the previous scoring method. This grade is recorded as guided.</p>
+        </div>}<h3>Concept · 10 points</h3>{choice(concept,0)}
+          {guided ? <><p className="verification-intro">Guided assessment · 10 points per written checkpoint. Answers are checked in your browser. This grade is recorded as guided.</p>
             {problems.map((problem,index)=><section className="written-problem" key={problem.category}>
               <h3>{problem.category} · 30 points</h3><p>{problem.prompt}</p>
               {problem.checkpoints.map((step,j)=>{
