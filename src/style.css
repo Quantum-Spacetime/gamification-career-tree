@@ -18,7 +18,7 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .count{font-size:13px;font-variant-numeric:tabular-nums;color:var(--dim);white-space:nowrap}
 .count b{color:var(--gold);font-weight:500}
 main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,25vw,365px);min-height:680px}
-.field{position:relative;isolation:isolate;overflow:hidden;background:#0a0b18;min-width:0}
+.field{position:relative;isolation:isolate;overflow:clip;background:#0a0b18;min-width:0}
 .nebula,.grain{position:absolute;inset:0;pointer-events:none}
 .nebula{background:#0a0b18 url('/nebula.webp') center/cover no-repeat;z-index:-3;will-change:transform}
 .grain{z-index:-2;background:radial-gradient(ellipse at 60% 51%,transparent 18%,#08091363 80%),linear-gradient(180deg,#090a14c2,transparent 31%,transparent 80%,#090a14c7)}
@@ -202,3 +202,65 @@ h2{font:normal clamp(31px,3vw,44px)/1.01 var(--serif);letter-spacing:-.035em;mar
 .examiner-review .examiner-error{border-left:2px solid #e2a495}
 .examiner-review .examiner-error h4{color:#f2aba9}
 .examiner-model{font-size:12px;margin-top:8px!important}
+
+/* Each segment retains its level's position, including non-linear speed runs. */
+.level-meter{display:flex;gap:4px;justify-content:center}
+.level-meter i{flex:1;height:5px;border-radius:1px;background:#353c54;box-shadow:inset 0 0 0 1px #b1c8ff16;transform:skew(-16deg)}
+.level-meter .pass{background:linear-gradient(100deg,#d9a85e,#ffe2ac);box-shadow:0 0 8px #f4ba5870}
+.level-meter .review{background:linear-gradient(100deg,#78b7e7,#bce7ff);box-shadow:0 0 8px #7cc9ff66}
+.star-label{margin-left:var(--shift,0px);background:linear-gradient(#080a1466,#080a1426)}
+.star-label .level-meter{width:44px;margin:5px auto 0;gap:2px}
+.star-label .level-meter i{height:3px}
+.star-label .level-meter .empty{background:#606b8c91}
+.node.selected .level-meter .empty,.node:hover .level-meter .empty{background:#7783a8a6}
+.skill-path .reviewed .level-icon{color:var(--blue)}
+.skill-path .reviewed button{border-color:#a6d9fa50;background:#a6d9fa0a}
+.path-heading span{font-size:12px;font-variant-numeric:tabular-nums}
+.progress-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 12px;color:#c1c8df;font-size:12px}
+.progress-key span{display:flex;align-items:center;gap:6px}
+.progress-key span::before{content:'';width:9px;height:4px;transform:skew(-16deg);background:var(--gold)}
+.progress-key span+span::before{background:var(--blue)}
+.progress-anchor{position:absolute;top:0;left:0;z-index:5;pointer-events:none;visibility:hidden;width:244px;max-width:calc(100% - 20px)}
+.progress-card{
+  --accent:var(--gold);--rim:#a28762;
+  position:relative;padding:13px 15px 12px;border:1px solid var(--rim);border-radius:8px;
+  background:radial-gradient(ellipse at 85% -25%,#d1ac6526,transparent 58%),linear-gradient(120deg,#191d32fa,#0d1122fa);
+  box-shadow:0 12px 30px #040612aa,inset 0 0 0 3px #101321,inset 0 0 0 4px #dce5ff0a;
+  animation:appear .18s ease-out;font-variant-numeric:tabular-nums;
+}
+.progress-card.available{--accent:#b4e1ff;--rim:#6585a7;background:radial-gradient(ellipse at 85% -25%,#72bdff2b,transparent 58%),linear-gradient(120deg,#171e36fa,#0c1020fa)}
+.progress-card.locked{--accent:#c6cae1;--rim:#666c86;background:linear-gradient(120deg,#1b1d30fa,#101223fa)}
+.progress-card::before{content:'';position:absolute;width:8px;height:8px;transform:rotate(45deg);background:#15192b;border:solid var(--rim)}
+[data-edge=left] .progress-card::before{top:calc(var(--tip) - 5px);left:-5px;border-width:0 0 1px 1px}
+[data-edge=right] .progress-card::before{top:calc(var(--tip) - 5px);right:-5px;border-width:1px 1px 0 0}
+[data-edge=top] .progress-card::before{left:calc(var(--tip) - 5px);top:-5px;border-width:1px 0 0 1px}
+[data-edge=bottom] .progress-card::before{left:calc(var(--tip) - 5px);bottom:-5px;border-width:0 1px 1px 0}
+.progress-heading{display:flex;align-items:center;gap:6px;color:var(--accent);font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase}
+.progress-heading span{margin-left:auto;color:#c0c6dc;letter-spacing:.035em;text-transform:none;font-weight:500;font-size:12px}
+.progress-title{display:flex;align-items:baseline;justify-content:space-between;gap:5px;margin:5px 0 9px;font:19px/1.12 var(--serif);letter-spacing:-.03em;color:#fffbf7}
+.progress-title strong{color:var(--accent);font:26px/1.1 var(--serif);letter-spacing:-.03em;white-space:nowrap}
+.progress-title small{font-size:15px;margin-left:1px}
+.progress-caption{margin-top:9px;font-size:12px;color:#c7cde4}
+.progress-caption b{color:var(--accent);margin:0 3px}
+.fallback .progress-anchor{position:static;visibility:visible}
+.fallback .progress-card::before{display:none}
+.fallback .star-label .level-meter{display:inline-flex;margin:0 0 3px 8px}
+@media(max-width:760px){
+  .progress-anchor{width:210px}
+  .progress-card{padding:9px 12px}
+  .progress-title{font-size:16px;margin:3px 0 7px}
+  .progress-title strong{font-size:22px}
+  .progress-heading{letter-spacing:.08em}
+  .progress-caption{margin-top:6px}
+  .star-label .level-meter{width:36px;margin-top:3px}
+  .star-label .level-meter i{height:2px}
+  .star-label{top:36px}
+}
+[data-edge=left] .progress-card::after,[data-edge=right] .progress-card::after{
+  content:'';position:absolute;top:calc(var(--tip) - 1px);width:var(--lead);height:1px;
+  background:var(--rim);opacity:.85;
+}
+[data-edge=left] .progress-card::after{right:calc(100% + 6px)}
+[data-edge=right] .progress-card::after{left:calc(100% + 6px)}
+[data-edge=dock] .progress-card::before{display:none}
+.field:has([data-edge=dock]) .field-heading{opacity:0}

@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { skills } from './skills';
+import { placeProgress } from './progress';
 
 const color = { unlocked: 0xffd59a, available: 0xa2dfff, locked: 0x8798ba };
 const loc = (id:string) => new T.Vector3(...skills.find(skill=>skill.id===id)!.at);
@@ -23,7 +24,7 @@ function glowTexture() {
   return new T.CanvasTexture(canvas);
 }
 
-export function createSky(canvas:HTMLCanvasElement, backdrop:HTMLElement, labels:Map<string,HTMLButtonElement>, reduced:MediaQueryList) {
+export function createSky(canvas:HTMLCanvasElement, backdrop:HTMLElement, labels:Map<string,HTMLButtonElement>, reduced:MediaQueryList, panel:HTMLDivElement) {
   const renderer = new T.WebGLRenderer({canvas,alpha:true,antialias:true});
   renderer.setClearColor(0x000000,0);
   const scene = new T.Scene();
@@ -69,8 +70,15 @@ export function createSky(canvas:HTMLCanvasElement, backdrop:HTMLElement, labels
       new T.Vector3(0,-.25,0),new T.Vector3(0,.25,0),
     ]),new T.LineBasicMaterial({color:0xb6dbff,transparent:true,opacity:.2,depthWrite:false}));
     anchor.add(flare);
-    return {skill,anchor,halo,core,flare};
+    return {skill,anchor,halo,core,flare,point:{x:0,y:0,visible:false,labelWidth:0}};
   });
+  const points=nodes.map(node=>node.point);
+  let panelWidth=0, panelHeight=0;
+  const panelObserver=new ResizeObserver(()=>{
+    panelWidth=panel.offsetWidth;
+    panelHeight=panel.offsetHeight;
+  });
+  panelObserver.observe(panel);
   const edges = skills.flatMap(skill=>skill.needs.map(from=>{
     const a=loc(from), b=loc(skill.id);
     const line=new T.Line(new T.BufferGeometry().setFromPoints([a,b]),new T.LineBasicMaterial({transparent:true,depthWrite:false}));
@@ -89,6 +97,9 @@ export function createSky(canvas:HTMLCanvasElement, backdrop:HTMLElement, labels
   const resize = () => {
     width=canvas.clientWidth; height=canvas.clientHeight;
     if (!width || !height) return;
+    for (const {point,skill} of nodes) {
+      point.labelWidth=labels.get(skill.id)?.lastElementChild?.getBoundingClientRect().width??0;
+    }
     camera.aspect=width/height;
     camera.updateProjectionMatrix();
     base=Math.max(12.6,13.4/camera.aspect);
@@ -134,10 +145,25 @@ export function createSky(canvas:HTMLCanvasElement, backdrop:HTMLElement, labels
       if(label) {
         anchor.getWorldPosition(projection).project(camera);
         const x=(projection.x*.5+.5)*width, y=(.5-projection.y*.5)*height;
+        const margin=entry.point.labelWidth/2+3;
+        const shift=x<margin?margin-x:x>width-margin?width-margin-x:0;
+        label.style.setProperty('--shift',shift+'px');
         label.style.transform='translate3d('+(x-22)+'px,'+(y-22)+'px,0)';
         const visible=x>=14 && x<=width-14 && y>=23 && y<=height-23;
+        entry.point.x=x;entry.point.y=y;entry.point.visible=visible;
         label.style.visibility=visible?'visible':'hidden';
       }
+    }
+    const panelId=panel.dataset.skill;
+    const star=panelId && nodes.find(node=>node.skill.id===panelId)?.point;
+    const placement=star && star.visible && panelHeight ? placeProgress(points,star,width,height,panelWidth,panelHeight) : null;
+    panel.style.visibility=placement?'visible':'hidden';
+    const edge=placement?.edge??'';
+    if(panel.dataset.edge!==edge) panel.dataset.edge=edge;
+    if(placement) {
+      panel.style.setProperty('--tip',placement.tip+'px');
+      panel.style.setProperty('--lead',placement.lead+'px');
+      panel.style.transform='translate3d('+placement.left+'px,'+placement.top+'px,0)';
     }
     const elapsed=(now-pulseStart)/1000;
     for (const edge of edges) {
@@ -179,6 +205,7 @@ export function createSky(canvas:HTMLCanvasElement, backdrop:HTMLElement, labels
     zoom(factor:number){focusId='';target.zoom=clamp(target.zoom*factor,.65,2.55);},
     dispose(){
       observer.disconnect();
+      panelObserver.disconnect();
       cancelAnimationFrame(frame);
       scene.traverse(object=>{
         const item=object as T.Mesh;
