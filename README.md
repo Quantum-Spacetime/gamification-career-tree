@@ -1,10 +1,16 @@
 # ASTRA · Quantum Physics
 
-ASTRA 的第一個互動原型。以 React、TypeScript 與 Three.js 實作一個可操作的 3D 量子物理星座。
+**[開啟 ASTRA 互動星圖](https://astra-quantum-atlas.quantumspacetime.chatgpt.site/)** · 私人網站，請使用有存取權的 ChatGPT 帳號登入。
+
+從 Quantum Foundations 出發，沿著星座連線探索八項量子物理技能。點選星點即可查看先修條件，並從六個難度中選擇教材、練習或考試。
+
+[![ASTRA 量子物理星圖，左側顯示八個技能與先修連線，右側是 Quantum Foundations 的六階學習選單](docs/astra-quantum-physics.jpg)](https://astra-quantum-atlas.quantumspacetime.chatgpt.site/)
+
+圖中進度為示例。學習紀錄保存在目前瀏覽器，線上版與本機版各自保存。
 
 ## 啟動
 
-需要 Node.js 22.12 以上。在此目錄執行：
+本機版使用 React、TypeScript 與 Three.js，需要 Node.js 22.12 以上。請在此目錄執行以下指令。
 
 ```sh
 npm ci
